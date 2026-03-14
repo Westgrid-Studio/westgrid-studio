@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Westgrid Studio — Web design & development for local businesses in Downey, CA. Fast delivery, affordable pricing.">
+<title>Westgrid Studio — Web Design & Development | Downey, CA</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#03080f;
+  --white:#eef4f8;
+  --gray:#6b8fa8;
+  --gray-dim:#1e3550;
+  --gray-dark:#0d1826;
+  --accent:#22d3ee;
+  --accent2:#67e8f9;
+  --accent-glow:rgba(34,211,238,0.15);
+  --font:'Outfit',-apple-system,sans-serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#000}
+
+/* === CURSOR GLOW === */
+.cursor-glow{
+  position:fixed;width:400px;height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,0.07) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+  transform:translate(-50%,-50%);
+  transition:left 0.3s var(--ease),top 0.3s var(--ease);
+}
+
+/* === NAV === */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px clamp(24px,5vw,60px);
+  mix-blend-mode:difference;
+}
+.nav-logo{font-size:18px;font-weight:700;color:#fff;text-decoration:none;letter-spacing:-0.5px}
+.nav-right{display:flex;gap:32px;align-items:center}
+.nav-right a{font-size:13px;font-weight:400;color:rgba(255,255,255,0.6);text-decoration:none;transition:color 0.2s}
+.nav-right a:hover{color:#fff}
+.nav-right .nav-btn{
+  padding:8px 20px;border:1px solid rgba(255,255,255,0.2);
+  border-radius:980px;color:#fff;font-weight:500;transition:all 0.3s var(--ease);
+}
+.nav-right .nav-btn:hover{background:#fff;color:#000;border-color:#fff}
+@media(max-width:680px){.nav-right a:not(.nav-btn){display:none}}
+
+/* === HERO === */
+.hero{
+  height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-orb{
+  position:absolute;width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,var(--accent) 0%,rgba(34,211,238,0.3) 30%,transparent 70%);
+  filter:blur(100px);opacity:0.2;
+  animation:orbFloat 8s ease-in-out infinite alternate;
+}
+@keyframes orbFloat{
+  0%{transform:translate(-10%,-10%) scale(1)}
+  100%{transform:translate(10%,10%) scale(1.15)}
+}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px}
+.hero-content h1{
+  font-family:'Bricolage Grotesque', sans-serif;
+  font-size:clamp(48px,10vw,120px);font-weight:800;
+  letter-spacing:-3px;line-height:0.95;
+  padding-bottom:0.2em;
+  background:linear-gradient(180deg,#fff 40%,rgba(255,255,255,0.5) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  opacity:0;animation:heroIn 1.2s var(--ease) 0.2s forwards;
+}
+.hero-sub{
+  font-size:clamp(15px,1.8vw,19px);font-weight:300;
+  color:var(--gray);letter-spacing:0.3px;
+  margin-top:24px;max-width:480px;margin-left:auto;margin-right:auto;
+  opacity:0;animation:fadeUp 1s var(--ease) 0.6s forwards;
+}
+.hero-ctas{
+  display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 1s var(--ease) 0.9s forwards;
+}
+.btn-glow{
+  padding:14px 32px;font-family:var(--font);font-size:15px;font-weight:500;
+  color:#03080f;background:var(--accent);border:none;border-radius:980px;
+  cursor:pointer;text-decoration:none;
+  transition:transform 0.3s var(--ease),box-shadow 0.3s var(--ease);
+}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(34,197,94,0.4)}
+.btn-ghost{
+  padding:14px 32px;font-family:var(--font);font-size:15px;font-weight:400;
+  color:var(--white);background:transparent;border:1px solid var(--gray-dim);
+  border-radius:980px;cursor:pointer;text-decoration:none;
+  transition:all 0.3s var(--ease);
+}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,0.05)}
+
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeUp 1s var(--ease) 1.4s forwards;
+}
+.hero-scroll span{font-size:10px;font-weight:500;color:var(--gray-dim);letter-spacing:3px;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gray-dim),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.3}50%{opacity:1}}
+
+/* === MARQUEE === */
+.marquee{
+  padding:20px 0;border-top:1px solid var(--gray-dark);border-bottom:1px solid var(--gray-dark);
+  overflow:hidden;white-space:nowrap;
+}
+.marquee-track{display:inline-flex;animation:mq 28s linear infinite}
+.marquee-track span{
+  font-size:13px;font-weight:500;color:var(--gray-dim);
+  letter-spacing:4px;text-transform:uppercase;padding:0 40px;
+}
+.marquee-track .dot{color:var(--accent);padding:0 16px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* === STATEMENT === */
+.statement{
+  padding:clamp(100px,16vw,220px) clamp(24px,8vw,140px);
+  max-width:1100px;margin:0 auto;
+}
+.statement p{
+  font-size:clamp(26px,4vw,50px);font-weight:300;line-height:1.3;letter-spacing:-1px;
+}
+.statement strong{font-weight:700;color:var(--white)}
+.statement em{font-style:italic;color:var(--gray)}
+
+/* === SERVICES === */
+.services{padding:0 clamp(24px,5vw,60px) clamp(100px,12vw,180px);max-width:1300px;margin:0 auto}
+.section-label{
+  font-size:11px;font-weight:500;color:var(--accent);
+  text-transform:uppercase;letter-spacing:4px;margin-bottom:60px;
+  display:flex;align-items:center;gap:16px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--gray-dark)}
+
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+@media(max-width:900px){.service-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.service-grid{grid-template-columns:1fr}}
+.service-cell{
+  background:var(--gray-dark);padding:clamp(32px,4vw,56px);
+  position:relative;overflow:hidden;
+  transition:background 0.5s var(--ease);
+}
+.service-cell:hover{background:#192116}
+.service-cell::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:3px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.6s var(--ease);
+}
+.service-cell:hover::before{transform:scaleX(1)}
+.service-num{font-size:11px;font-weight:500;color:var(--gray-dim);letter-spacing:2px;margin-bottom:20px}
+.service-cell h3{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-0.5px;margin-bottom:12px}
+.service-cell p{font-size:14px;font-weight:300;color:var(--gray);line-height:1.7;max-width:340px}
+
+/* === BIG NUMBER === */
+.big-number{
+  padding:clamp(80px,12vw,160px) 24px;
+  text-align:center;position:relative;
+}
+.big-number-bg{
+  font-size:clamp(100px,20vw,240px);font-weight:900;
+  letter-spacing:-8px;line-height:1;
+  background:linear-gradient(180deg,rgba(34,211,238,0.45) 0%,rgba(34,211,238,0.06) 85%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.big-number-label{
+  font-size:14px;font-weight:400;color:var(--gray);
+  letter-spacing:3px;text-transform:uppercase;margin-top:-10px;
+}
+
+/* === PRICING === */
+.pricing{padding:clamp(80px,12vw,140px) clamp(24px,5vw,60px);max-width:1300px;margin:0 auto}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px}
+@media(max-width:800px){.pricing-grid{grid-template-columns:1fr;max-width:440px}}
+
+.p-card{
+  background:var(--gray-dark);padding:40px 32px 32px;
+  position:relative;transition:background 0.4s var(--ease);
+}
+.p-card:hover{background:#192116}
+.p-card.pop{background:var(--accent)}
+.p-card.pop *{color:#03080f}
+.p-card.pop .p-name,.p-card.pop .p-desc{color:rgba(3,8,15,0.6)}
+.p-card.pop .p-features li{color:rgba(3,8,15,0.7);border-color:rgba(3,8,15,0.12)}
+.p-card.pop .p-btn{background:#03080f;color:var(--accent)}
+.p-card.pop .p-btn:hover{background:rgba(3,8,15,0.85)}
+
+.p-tag{
+  position:absolute;top:16px;right:16px;
+  font-size:9px;font-weight:700;
+  padding:3px 10px;border-radius:980px;
+  text-transform:uppercase;letter-spacing:1px;
+  background:rgba(3,8,15,0.2);color:#03080f;
+}
+.p-name{font-size:11px;font-weight:500;color:var(--gray);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px}
+.p-price{font-size:48px;font-weight:900;letter-spacing:-3px;line-height:1;margin-bottom:4px}
+.p-desc{font-size:13px;font-weight:300;color:var(--gray);margin-bottom:28px}
+.p-features{list-style:none;margin-bottom:28px}
+.p-features li{font-size:13px;font-weight:400;color:var(--gray);padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.p-features li:last-child{border:none}
+.p-btn{
+  display:block;width:100%;padding:12px;text-align:center;
+  font-family:var(--font);font-size:14px;font-weight:500;
+  color:#fff;background:rgba(255,255,255,0.07);
+  border:none;border-radius:980px;cursor:pointer;text-decoration:none;
+  transition:all 0.3s var(--ease);
+}
+.p-btn:hover{background:rgba(255,255,255,0.14)}
+
+/* === WORK === */
+.work{padding:clamp(80px,12vw,140px) clamp(24px,5vw,60px);max-width:1300px;margin:0 auto}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:60px}
+@media(max-width:700px){.work-grid{grid-template-columns:1fr}}
+.work-card{
+  background:var(--gray-dark);overflow:hidden;
+  transition:transform 0.5s var(--ease);
+}
+.work-card:hover{transform:scale(0.98)}
+.work-visual{
+  height:240px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#050f1a 0%,#0d1826 100%);
+}
+.work-visual-letter{
+  font-size:120px;font-weight:900;
+  background:linear-gradient(180deg,rgba(34,211,238,0.12),transparent);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.work-visual-glow{
+  position:absolute;width:200px;height:200px;border-radius:50%;
+  background:var(--accent);filter:blur(80px);opacity:0.08;
+}
+.work-body{padding:28px 32px}
+.work-body h3{font-size:20px;font-weight:700;letter-spacing:-0.3px;margin-bottom:8px}
+.work-body p{font-size:14px;font-weight:300;color:var(--gray);line-height:1.6;margin-bottom:14px}
+.work-pills{display:flex;gap:6px;flex-wrap:wrap}
+.work-pill{
+  font-size:10px;font-weight:500;color:var(--accent);
+  background:var(--accent-glow);padding:4px 10px;
+  border-radius:980px;letter-spacing:0.5px;
+}
+
+/* === PROCESS === */
+.process{padding:clamp(80px,12vw,140px) clamp(24px,5vw,60px);max-width:900px;margin:0 auto}
+.process-steps{margin-top:60px}
+.process-step{
+  display:grid;grid-template-columns:80px 1fr;gap:0;
+  padding:36px 0;border-bottom:1px solid var(--gray-dark);
+}
+.process-step:last-child{border:none}
+.step-n{font-size:48px;font-weight:900;color:var(--gray-dark);line-height:1;letter-spacing:-2px}
+.process-step h3{font-size:22px;font-weight:700;letter-spacing:-0.3px;margin-bottom:6px}
+.process-step p{font-size:14px;font-weight:300;color:var(--gray);line-height:1.65}
+
+/* === CONTACT === */
+.contact{padding:clamp(100px,14vw,200px) clamp(24px,5vw,60px);max-width:600px;margin:0 auto}
+.contact h2{
+  font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-4px;line-height:1;margin-bottom:12px;
+}
+.contact .c-sub{font-size:16px;font-weight:300;color:var(--gray);margin-bottom:48px}
+
+.c-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:500px){.c-row{grid-template-columns:1fr;gap:0}}
+.c-field{margin-bottom:28px}
+.c-field label{
+  display:block;font-size:10px;font-weight:500;color:rgba(34,211,238,0.6);
+  text-transform:uppercase;letter-spacing:3px;margin-bottom:10px;
+}
+.c-form-wrap{
+  background:#0e1c2e;border:1px solid rgba(34,211,238,0.08);
+  border-radius:16px;padding:40px 36px;
+}
+.c-field input,.c-field textarea,.c-field select{
+  width:100%;padding:12px 0;font-family:var(--font);
+  font-size:16px;font-weight:300;background:transparent;color:var(--white);
+  border:none;border-bottom:1px solid rgba(34,211,238,0.15);outline:none;
+  transition:border-color 0.3s;border-radius:0;-webkit-appearance:none;
+}
+.c-field input:focus,.c-field textarea:focus,.c-field select:focus{border-bottom-color:var(--accent)}
+.c-field input::placeholder,.c-field textarea::placeholder{color:#2a4a6a}
+.c-field textarea{resize:none;min-height:72px}
+.c-field select{cursor:pointer;color:#2a4a6a}
+.c-field select option{background:#0e1c2e;color:#fff}
+
+.c-submit{
+  padding:14px 40px;font-family:var(--font);font-size:15px;font-weight:500;
+  color:#03080f;background:var(--accent);border:none;border-radius:980px;
+  cursor:pointer;transition:all 0.3s var(--ease);margin-top:8px;
+}
+.c-submit:hover{box-shadow:0 8px 40px rgba(34,197,94,0.35);transform:translateY(-2px)}
+.c-note{font-size:11px;color:var(--gray-dim);margin-top:16px}
+
+.c-success{display:none}
+.c-success.show{display:block}
+.c-success h3{font-size:32px;font-weight:900;letter-spacing:-1px;margin-bottom:10px}
+.c-success p{font-size:16px;font-weight:300;color:var(--gray)}
+
+/* === FOOTER === */
+footer{
+  padding:32px clamp(24px,5vw,60px);
+  border-top:1px solid var(--gray-dark);
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:1300px;margin:0 auto;flex-wrap:wrap;gap:16px;
+}
+.f-brand{font-size:14px;font-weight:700;letter-spacing:-0.3px}
+.f-links{display:flex;gap:20px}
+.f-links a{font-size:11px;color:var(--gray-dim);text-decoration:none;transition:color 0.2s}
+.f-links a:hover{color:var(--white)}
+.f-copy{font-size:10px;color:var(--gray-dim)}
+
+/* === ANIMATIONS === */
+@keyframes heroIn{from{opacity:0;transform:translateY(40px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.rv{opacity:0;transform:translateY(48px);transition:opacity 0.9s var(--ease),transform 0.9s var(--ease)}
+.rv.v{opacity:1;transform:translateY(0)}
+.rvs>*{opacity:0;transform:translateY(28px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.rvs.v>*:nth-child(1){transition-delay:0s;opacity:1;transform:translateY(0)}
+.rvs.v>*:nth-child(2){transition-delay:.08s;opacity:1;transform:translateY(0)}
+.rvs.v>*:nth-child(3){transition-delay:.16s;opacity:1;transform:translateY(0)}
+.rvs.v>*:nth-child(4){transition-delay:.24s;opacity:1;transform:translateY(0)}
+.rvs.v>*:nth-child(5){transition-delay:.32s;opacity:1;transform:translateY(0)}
+.rvs.v>*:nth-child(6){transition-delay:.40s;opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Westgrid Studio</a>
+  <div class="nav-right">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#work">Work</a>
+    <a href="#contact" class="nav-btn">Start a project</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <h1>Westgrid Studio.</h1>
+    <p class="hero-sub">We design websites that move local businesses forward. Fast delivery, fair pricing.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-glow">Start a project</a>
+      <a href="#pricing" class="btn-ghost">See pricing →</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Web Design</span><span class="dot">·</span><span>Brand Identity</span><span class="dot">·</span><span>SEO</span><span class="dot">·</span><span>Development</span><span class="dot">·</span><span>E-Commerce</span><span class="dot">·</span><span>Maintenance</span><span class="dot">·</span><span>Social Media</span><span class="dot">·</span><span>Downey CA</span><span class="dot">·</span>
+    <span>Web Design</span><span class="dot">·</span><span>Brand Identity</span><span class="dot">·</span><span>SEO</span><span class="dot">·</span><span>Development</span><span class="dot">·</span><span>E-Commerce</span><span class="dot">·</span><span>Maintenance</span><span class="dot">·</span><span>Social Media</span><span class="dot">·</span><span>Downey CA</span><span class="dot">·</span>
+    <span>Web Design</span><span class="dot">·</span><span>Brand Identity</span><span class="dot">·</span><span>SEO</span><span class="dot">·</span><span>Development</span><span class="dot">·</span><span>E-Commerce</span><span class="dot">·</span><span>Maintenance</span><span class="dot">·</span><span>Social Media</span><span class="dot">·</span><span>Downey CA</span><span class="dot">·</span>
+  </div>
+</div>
+
+<section class="statement rv">
+  <p><strong>Your website is your first impression.</strong> <em>Most small businesses lose customers before they ever get a chance to talk. A clean, fast, professional site fixes that — built in days, not months, starting at $499.</em></p>
+</section>
+
+<div class="big-number rv">
+  <div class="big-number-bg">$499</div>
+  <div class="big-number-label">Starting price</div>
+</div>
+
+<section class="services" id="services">
+  <div class="section-label rv">Services</div>
+  <div class="service-grid rvs">
+    <div class="service-cell">
+      <div class="service-num">01</div>
+      <h3>Web Design & Dev</h3>
+      <p>Custom sites built from zero. Every pixel intentional. Every page fast, responsive, and designed to convert visitors into customers.</p>
+    </div>
+    <div class="service-cell">
+      <div class="service-num">02</div>
+      <h3>Logo & Brand</h3>
+      <p>Logos, color systems, and visual identity that make your business look established and trustworthy from day one.</p>
+    </div>
+    <div class="service-cell">
+      <div class="service-num">03</div>
+      <h3>SEO & Google</h3>
+      <p>Google Business Profile, local SEO, and keyword strategy so customers find you — not your competitors.</p>
+    </div>
+    <div class="service-cell">
+      <div class="service-num">04</div>
+      <h3>E-Commerce</h3>
+      <p>Online stores with payment processing, inventory management, and a checkout experience that doesn't lose sales.</p>
+    </div>
+    <div class="service-cell">
+      <div class="service-num">05</div>
+      <h3>Maintenance</h3>
+      <p>Monthly support from $99. Updates, security, hosting, and performance monitoring. You run your business. We keep the site running.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-label rv">Pricing</div>
+  <div class="pricing-grid rvs">
+    <div class="p-card">
+      <div class="p-name">Starter</div>
+      <div class="p-price">$499</div>
+      <div class="p-desc">One page. Done right.</div>
+      <ul class="p-features">
+        <li>Single-page website</li>
+        <li>Mobile responsive</li>
+        <li>Contact form</li>
+        <li>Basic SEO</li>
+        <li>1 revision round</li>
+        <li>5–7 day delivery</li>
+      </ul>
+      <a href="#contact" class="p-btn">Get started</a>
+    </div>
+    <div class="p-card pop">
+      <div class="p-tag">Popular</div>
+      <div class="p-name">Standard</div>
+      <div class="p-price">$899</div>
+      <div class="p-desc">Full site. Full impact.</div>
+      <ul class="p-features">
+        <li>Up to 5 pages</li>
+        <li>Booking & contact forms</li>
+        <li>Google Business setup</li>
+        <li>Social media links</li>
+        <li>2 revision rounds</li>
+        <li>10–14 day delivery</li>
+      </ul>
+      <a href="#contact" class="p-btn">Get started</a>
+    </div>
+    <div class="p-card">
+      <div class="p-name">Pro</div>
+      <div class="p-price">$1,499</div>
+      <div class="p-desc">Everything. Handled.</div>
+      <ul class="p-features">
+        <li>Up to 10 pages</li>
+        <li>Custom logo design</li>
+        <li>Full SEO package</li>
+        <li>3 revision rounds</li>
+        <li>30 days post-launch support</li>
+        <li>14–21 day delivery</li>
+      </ul>
+      <a href="#contact" class="p-btn">Get started</a>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="section-label rv">Work</div>
+  <div class="work-grid rvs">
+    <div class="work-card">
+      <div class="work-visual">
+        <div class="work-visual-glow"></div>
+        <div class="work-visual-letter">EB</div>
+      </div>
+      <div class="work-body">
+        <h3>Empowered Bridge</h3>
+        <p>SEO strategy, Google Business Profile, and digital marketing for a Lakewood-based nonprofit serving the community.</p>
+        <div class="work-pills">
+          <span class="work-pill">SEO</span>
+          <span class="work-pill">Google Ads</span>
+          <span class="work-pill">Nonprofit</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-visual" style="background:linear-gradient(135deg,#040d18,#0a1a2e)">
+        <div class="work-visual-glow" style="left:60%;top:60%"></div>
+        <div class="work-visual-letter">YOU</div>
+      </div>
+      <div class="work-body">
+        <h3>Your project</h3>
+        <p>We're taking on new clients. Let's build something that brings you more customers and makes your business stand out.</p>
+        <div class="work-pills">
+          <span class="work-pill">Available</span>
+          <span class="work-pill">Let's Talk</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="section-label rv">Process</div>
+  <div class="process-steps rvs">
+    <div class="process-step">
+      <div class="step-n">01</div>
+      <div>
+        <h3>Discover</h3>
+        <p>We talk about your business, goals, and customers. I audit your current online presence and build a plan. No assumptions.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-n">02</div>
+      <div>
+        <h3>Design</h3>
+        <p>A mockup tailored to your brand. You review it, give feedback, and we refine until it's exactly right.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-n">03</div>
+      <div>
+        <h3>Build</h3>
+        <p>Clean code. Fast loads. Tested across every device and browser. SEO-optimized from line one.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-n">04</div>
+      <div>
+        <h3>Launch</h3>
+        <p>I handle hosting, domain setup, and go-live. You start getting customers. I stick around.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="rv">Let's build.</h2>
+  <p class="c-sub rv">Tell us about your project. We respond within 24 hours.</p>
+  <div class="rv" id="formFields">
+  <div class="c-form-wrap">
+    <div class="c-row">
+      <div class="c-field"><label>Your name</label><input type="text" id="name" placeholder="John Smith" required></div>
+      <div class="c-field"><label>Business name</label><input type="text" id="biz" placeholder="Smith's Auto Repair" required></div>
+    </div>
+    <div class="c-row">
+      <div class="c-field"><label>Email</label><input type="email" id="email" placeholder="you@email.com" required></div>
+      <div class="c-field"><label>Phone</label><input type="tel" id="phone" placeholder="(555) 123-4567"></div>
+    </div>
+    <div class="c-field"><label>Package</label>
+      <select id="pkg"><option value="" disabled selected>Select a package</option><option>Starter — $499</option><option>Standard — $899</option><option>Pro — $1,499</option><option>Not sure yet</option></select>
+    </div>
+    <div class="c-field"><label>Tell me about your project</label><textarea id="msg" placeholder="What does your business do? What are you looking for?"></textarea></div>
+    <div class="c-field"><label>Current website (if any)</label><input type="url" id="site" placeholder="https://yoursite.com"></div>
+    <button class="c-submit" onclick="submitForm()">Submit request</button>
+    <p class="c-note">50% deposit to begin. Remainder due on delivery.</p>
+  </div>
+  </div>
+  <div class="c-success" id="formSuccess">
+    <h3>Received.</h3>
+    <p>I'll review your project and be in touch within 24 hours.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">Westgrid Studio — Downey, CA</div>
+  <div class="f-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="f-copy">© 2026</div>
+</footer>
+
+<script>
+// Cursor glow
+const glow=document.getElementById('glow');
+document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+// Scroll reveal
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rvs').forEach(el=>obs.observe(el));
+
+// Form
+function submitForm(){
+  const n=document.getElementById('name').value,b=document.getElementById('biz').value,e=document.getElementById('email').value;
+  if(!n||!b||!e){alert('Please fill in Name, Business, and Email.');return}
+  document.getElementById('formFields').style.display='none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})});
+});
+</script>
+</body>
+</html>
